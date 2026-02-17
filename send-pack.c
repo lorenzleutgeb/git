@@ -367,7 +367,9 @@ static int generate_push_cert(struct strbuf *req_buf,
 	strbuf_addf(&cert, "pusher %s ", signing_key_id);
 	datestamp(&cert);
 	strbuf_addch(&cert, '\n');
-	if (args->url && *args->url) {
+	if (args->pushee && *args->pushee) {
+		strbuf_addf(&cert, "pushee %s\n", args->pushee);
+	} else if (args->url && *args->url) {
 		char *anon_url = transport_anonymize_url(args->url);
 		strbuf_addf(&cert, "pushee %s\n", anon_url);
 		free(anon_url);

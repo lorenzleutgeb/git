@@ -172,6 +172,7 @@ int cmd_send_pack(int argc,
 	unsigned force_update = 0;
 	unsigned quiet = 0;
 	int push_cert = 0;
+	const char *push_cert_pushee = "pushee";
 	struct string_list push_options = STRING_LIST_INIT_NODUP;
 	unsigned use_thin_pack = 0;
 	unsigned atomic = 0;
@@ -195,6 +196,7 @@ int cmd_send_pack(int argc,
 		OPT_BOOL('f', "force", &force_update, N_("force updates")),
 		OPT_CALLBACK_F(0, "signed", &push_cert, "(yes|no|if-asked)", N_("GPG sign the push"),
 		  PARSE_OPT_OPTARG, option_parse_push_signed),
+		OPT_STRING(0, "signed-pushee", &push_cert_pushee, "pushee", N_("pushee to sign")),
 		OPT_STRING_LIST(0, "push-option", &push_options,
 				N_("server-specific"),
 				N_("option to transmit")),
@@ -228,6 +230,7 @@ int cmd_send_pack(int argc,
 	args.force_update = force_update;
 	args.quiet = quiet;
 	args.push_cert = push_cert;
+	args.push_cert_pushee = push_cert_pushee;
 	args.progress = progress;
 	args.use_thin_pack = use_thin_pack;
 	args.atomic = atomic;
